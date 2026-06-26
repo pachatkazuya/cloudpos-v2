@@ -1,0 +1,32 @@
+{
+  "name": "cloudpos-v2",
+  "version": "0.1.0",
+  "description": "CloudPOS — Enterprise-grade cloud-native Point of Sale platform built with microservices, Kubernetes, DevSecOps, SRE, and AIOps",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint:commit": "commitlint --from HEAD~1 --to HEAD --verbose"
+  },
+  "keywords": [
+    "cloudpos",
+    "microservices",
+    "kubernetes",
+    "nestjs",
+    "devsecops",
+    "aiops",
+    "sre"
+  ],
+  "author": "Faisal Termizi",
+  "license": "MIT",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^11.5.2",
+      "onFail": "download"
+    }
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.0.2",
+    "@commitlint/config-conventional": "^19.8.1"
+  }
+}
