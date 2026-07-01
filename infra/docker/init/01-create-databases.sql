@@ -16,8 +16,12 @@ SELECT 'CREATE DATABASE cloudpos_orders'
 SELECT 'CREATE DATABASE cloudpos_reporting'
   WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'cloudpos_reporting')\gexec
 
+SELECT 'CREATE DATABASE cloudpos_payments'
+  WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'cloudpos_payments')\gexec
+
 GRANT ALL PRIVILEGES ON DATABASE cloudpos_auth TO cloudpos;
 GRANT ALL PRIVILEGES ON DATABASE cloudpos_catalog TO cloudpos;
 GRANT ALL PRIVILEGES ON DATABASE cloudpos_inventory TO cloudpos;
 GRANT ALL PRIVILEGES ON DATABASE cloudpos_orders TO cloudpos;
 GRANT ALL PRIVILEGES ON DATABASE cloudpos_reporting TO cloudpos;
+GRANT ALL PRIVILEGES ON DATABASE cloudpos_payments TO cloudpos;
