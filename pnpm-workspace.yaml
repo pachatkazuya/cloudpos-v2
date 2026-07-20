@@ -1,6 +1,6 @@
 packages:
   - 'apps/*'
   - 'aiops/*'
-allowBuilds:
-  bcrypt: set this to true or false
-  unrs-resolver: set this to true or false
+onlyBuiltDependencies:
+  - bcrypt
+  - unrs-resolver

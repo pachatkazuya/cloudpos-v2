@@ -57,3 +57,6 @@ kubeconfig
 # Temporary files
 tmp/
 temp/
+
+# Helm — tarballs are downloaded by `helm dependency build` using Chart.lock
+infra/helm/**/charts/*.tgz

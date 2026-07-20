@@ -1,0 +1,27 @@
+apiVersion: v2
+name: cloudpos
+description: CloudPOS v2 — cloud-native point-of-sale platform (NestJS microservices)
+type: application
+version: 0.4.0
+appVersion: "0.4.0"
+keywords:
+  - cloudpos
+  - pos
+  - microservices
+  - nestjs
+maintainers:
+  - name: Faisal Termizi
+    email: faisal.termizi@gmail.com
+dependencies:
+  - name: postgresql
+    version: "16.x.x"
+    repository: "https://charts.bitnami.com/bitnami"
+    condition: postgresql.enabled
+  - name: redis
+    version: "20.x.x"
+    repository: "https://charts.bitnami.com/bitnami"
+    condition: redis.enabled
+  - name: rabbitmq
+    version: "14.x.x"
+    repository: "https://charts.bitnami.com/bitnami"
+    condition: rabbitmq.enabled

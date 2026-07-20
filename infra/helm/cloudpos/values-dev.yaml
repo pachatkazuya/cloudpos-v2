@@ -1,0 +1,17 @@
+# Kind/local-dev overrides — merged on top of values.yaml during deploy.sh
+image:
+  tag: "dev"
+  pullPolicy: Never  # Images pre-loaded via: kind load docker-image
+
+# Dev uses official images via infra.yaml template (Bitnami charts require auth)
+infra:
+  enabled: true
+
+postgresql:
+  enabled: false  # Disabled in dev — using infra.yaml with postgres:16-alpine instead
+
+redis:
+  enabled: false  # Disabled in dev — using infra.yaml with redis:7-alpine instead
+
+rabbitmq:
+  enabled: false  # Disabled in dev — using infra.yaml with rabbitmq:3.13-management-alpine instead
