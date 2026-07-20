@@ -8,49 +8,51 @@ metadata:
     {{- include "cloudpos.labels" . | nindent 4 }}
   annotations:
     {{- toYaml .Values.ingress.annotations | nindent 4 }}
+    nginx.ingress.kubernetes.io/use-regex: "true"
+    nginx.ingress.kubernetes.io/rewrite-target: /$2
 spec:
   ingressClassName: {{ .Values.ingress.className }}
   rules:
     - host: {{ .Values.ingress.host }}
       http:
         paths:
-          - path: /api/auth
-            pathType: Prefix
+          - path: /api/auth(/|$)(.*)
+            pathType: ImplementationSpecific
             backend:
               service:
                 name: {{ include "cloudpos.fullname" . }}-auth
                 port:
                   number: {{ .Values.services.auth.port }}
-          - path: /api/catalog
-            pathType: Prefix
+          - path: /api/catalog(/|$)(.*)
+            pathType: ImplementationSpecific
             backend:
               service:
                 name: {{ include "cloudpos.fullname" . }}-catalog
                 port:
                   number: {{ .Values.services.catalog.port }}
-          - path: /api/inventory
-            pathType: Prefix
+          - path: /api/inventory(/|$)(.*)
+            pathType: ImplementationSpecific
             backend:
               service:
                 name: {{ include "cloudpos.fullname" . }}-inventory
                 port:
                   number: {{ .Values.services.inventory.port }}
-          - path: /api/orders
-            pathType: Prefix
+          - path: /api/orders(/|$)(.*)
+            pathType: ImplementationSpecific
             backend:
               service:
                 name: {{ include "cloudpos.fullname" . }}-order
                 port:
                   number: {{ .Values.services.order.port }}
-          - path: /api/payments
-            pathType: Prefix
+          - path: /api/payments(/|$)(.*)
+            pathType: ImplementationSpecific
             backend:
               service:
                 name: {{ include "cloudpos.fullname" . }}-payment
                 port:
                   number: {{ .Values.services.payment.port }}
-          - path: /api/reports
-            pathType: Prefix
+          - path: /api/reports(/|$)(.*)
+            pathType: ImplementationSpecific
             backend:
               service:
                 name: {{ include "cloudpos.fullname" . }}-reporting

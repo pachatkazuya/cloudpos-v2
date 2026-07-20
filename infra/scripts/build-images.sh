@@ -18,7 +18,7 @@ SERVICES=(
 cd "$REPO_ROOT"
 
 for SERVICE in "${SERVICES[@]}"; do
-  IMAGE="cloudpos/${SERVICE}:${TAG}"
+  IMAGE="cloudpos-v2/${SERVICE}:${TAG}"
   echo ""
   echo "=== Building ${IMAGE} ==="
   docker build \
@@ -30,4 +30,4 @@ done
 
 echo ""
 echo "=== All images built ==="
-docker images | grep "^cloudpos/"
+docker images | grep "^cloudpos-v2/"

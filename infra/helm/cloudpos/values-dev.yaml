@@ -3,16 +3,15 @@ image:
   tag: "dev"
   pullPolicy: Never  # Images pre-loaded via: kind load docker-image
 
+# Dev uses official images via infra.yaml template (Bitnami charts require auth)
+infra:
+  enabled: true
+
 postgresql:
-  primary:
-    persistence:
-      enabled: false  # Ephemeral storage is fine for a local kind cluster
+  enabled: false  # Disabled in dev — using infra.yaml with postgres:16-alpine instead
 
 redis:
-  master:
-    persistence:
-      enabled: false
+  enabled: false  # Disabled in dev — using infra.yaml with redis:7-alpine instead
 
 rabbitmq:
-  persistence:
-    enabled: false
+  enabled: false  # Disabled in dev — using infra.yaml with rabbitmq:3.13-management-alpine instead

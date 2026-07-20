@@ -7,9 +7,9 @@ set -euo pipefail
 
 REPO_ROOT=/home/faisal/projects/cloudpos-v2
 TAG="${1:-dev}"
-NAMESPACE="${2:-cloudpos}"
+NAMESPACE="${2:-cloudpos-v2}"
 CLUSTER_NAME="cloudpos"
-RELEASE_NAME="cloudpos"
+RELEASE_NAME="cloudpos-v2"
 
 SERVICES=(
   auth-service
@@ -23,7 +23,7 @@ SERVICES=(
 # --- Load images into kind ---
 echo "=== Loading images into kind cluster '${CLUSTER_NAME}' ==="
 for SERVICE in "${SERVICES[@]}"; do
-  IMAGE="cloudpos/${SERVICE}:${TAG}"
+  IMAGE="cloudpos-v2/${SERVICE}:${TAG}"
   echo "  Loading ${IMAGE}..."
   kind load docker-image "${IMAGE}" --name "${CLUSTER_NAME}"
 done
@@ -49,6 +49,7 @@ echo "=== Deploying release '${RELEASE_NAME}' to namespace '${NAMESPACE}' ==="
 helm upgrade --install "${RELEASE_NAME}" \
   "${REPO_ROOT}/infra/helm/cloudpos" \
   --namespace "${NAMESPACE}" \
+  --create-namespace \
   --values "${REPO_ROOT}/infra/helm/cloudpos/values.yaml" \
   --values "${REPO_ROOT}/infra/helm/cloudpos/values-dev.yaml" \
   --set image.tag="${TAG}" \

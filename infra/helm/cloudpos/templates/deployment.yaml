@@ -36,7 +36,7 @@ spec:
             - configMapRef:
                 name: {{ include "cloudpos.fullname" $ }}-{{ $key }}-config
           env:
-            - name: DB_PASSWORD
+            - name: POSTGRES_PASSWORD
               valueFrom:
                 secretKeyRef:
                   name: {{ include "cloudpos.fullname" $ }}-secrets

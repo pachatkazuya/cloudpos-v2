@@ -10,9 +10,9 @@ metadata:
     app.kubernetes.io/component: {{ $key }}
 data:
   NODE_ENV: "production"
-  DB_HOST: {{ include "cloudpos.postgresHost" $ | quote }}
-  DB_PORT: "5432"
-  DB_USER: "cloudpos"
+  POSTGRES_HOST: {{ include "cloudpos.postgresHost" $ | quote }}
+  POSTGRES_PORT: "5432"
+  POSTGRES_USER: "cloudpos"
   REDIS_HOST: {{ include "cloudpos.redisHost" $ | quote }}
   REDIS_PORT: "6379"
   RABBITMQ_HOST: {{ include "cloudpos.rabbitmqHost" $ | quote }}

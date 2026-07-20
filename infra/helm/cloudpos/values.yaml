@@ -11,7 +11,7 @@ services:
   auth:
     name: auth-service
     image:
-      repository: cloudpos/auth-service
+      repository: cloudpos-v2/auth-service
     replicaCount: 1
     port: 3001
     resources:
@@ -28,13 +28,13 @@ services:
       targetCPUUtilizationPercentage: 70
     env:
       PORT: "3001"
-      DB_NAME: cloudpos_auth
+      POSTGRES_DB: cloudpos_auth
       JWT_EXPIRY: "1h"
 
   catalog:
     name: catalog-service
     image:
-      repository: cloudpos/catalog-service
+      repository: cloudpos-v2/catalog-service
     replicaCount: 1
     port: 3002
     resources:
@@ -51,12 +51,12 @@ services:
       targetCPUUtilizationPercentage: 70
     env:
       PORT: "3002"
-      DB_NAME: cloudpos_catalog
+      POSTGRES_DB: cloudpos_catalog
 
   inventory:
     name: inventory-service
     image:
-      repository: cloudpos/inventory-service
+      repository: cloudpos-v2/inventory-service
     replicaCount: 1
     port: 3003
     resources:
@@ -73,12 +73,12 @@ services:
       targetCPUUtilizationPercentage: 70
     env:
       PORT: "3003"
-      DB_NAME: cloudpos_inventory
+      POSTGRES_DB: cloudpos_inventory
 
   order:
     name: order-service
     image:
-      repository: cloudpos/order-service
+      repository: cloudpos-v2/order-service
     replicaCount: 1
     port: 3004
     resources:
@@ -95,12 +95,12 @@ services:
       targetCPUUtilizationPercentage: 70
     env:
       PORT: "3004"
-      DB_NAME: cloudpos_orders
+      POSTGRES_DB: cloudpos_orders
 
   payment:
     name: payment-mock-service
     image:
-      repository: cloudpos/payment-mock-service
+      repository: cloudpos-v2/payment-mock-service
     replicaCount: 1
     port: 3005
     resources:
@@ -117,12 +117,12 @@ services:
       targetCPUUtilizationPercentage: 70
     env:
       PORT: "3005"
-      DB_NAME: cloudpos_payments
+      POSTGRES_DB: cloudpos_payments
 
   reporting:
     name: reporting-service
     image:
-      repository: cloudpos/reporting-service
+      repository: cloudpos-v2/reporting-service
     replicaCount: 1
     port: 3006
     resources:
@@ -139,7 +139,7 @@ services:
       targetCPUUtilizationPercentage: 70
     env:
       PORT: "3006"
-      DB_NAME: cloudpos_reporting
+      POSTGRES_DB: cloudpos_reporting
 
 # Kubernetes Secret values — override with --set or ExternalSecrets in production
 secrets:
@@ -155,6 +155,11 @@ ingress:
   host: cloudpos.local
   annotations:
     nginx.ingress.kubernetes.io/proxy-body-size: "10m"
+
+# Internal infra deployments (uses official docker.io images — no auth needed)
+# Set to false in production and use the Bitnami subcharts below instead.
+infra:
+  enabled: true
 
 # Bitnami PostgreSQL subchart
 postgresql:
