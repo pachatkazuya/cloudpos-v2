@@ -48,7 +48,7 @@ export class ReportsService {
       .orderBy('s.saleDate', 'DESC')
       .getRawMany<{ date: string; orders: string; revenue: string }>();
 
-    return rows;
+    return rows.map(r => ({ date: r.date, orders: parseInt(r.orders, 10), revenue: r.revenue }));
   }
 
   async getSummary(): Promise<{ totalOrders: number; totalRevenue: string; avgOrderValue: string }> {
