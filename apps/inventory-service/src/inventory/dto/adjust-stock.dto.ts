@@ -1,4 +1,4 @@
-import { IsEnum, IsInt, IsPositive, IsString, IsOptional, IsNumber, Min } from 'class-validator';
+import { IsEnum, IsInt, IsPositive, IsString, IsOptional, Min } from 'class-validator';
 import { MovementType } from '../stock-movement.entity';
 
 export class AdjustStockDto {
