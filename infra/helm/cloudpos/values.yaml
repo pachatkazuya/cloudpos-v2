@@ -1,0 +1,235 @@
+global:
+  imageRegistry: ""
+
+image:
+  tag: "latest"
+  pullPolicy: IfNotPresent
+
+# Each key is the short service name used in template loops.
+# svc.name must match the pnpm package name for Docker image routing.
+services:
+  auth:
+    name: auth-service
+    image:
+      repository: cloudpos/auth-service
+    replicaCount: 1
+    port: 3001
+    resources:
+      requests:
+        cpu: 100m
+        memory: 128Mi
+      limits:
+        cpu: 500m
+        memory: 256Mi
+    hpa:
+      enabled: false
+      minReplicas: 1
+      maxReplicas: 3
+      targetCPUUtilizationPercentage: 70
+    env:
+      PORT: "3001"
+      DB_NAME: cloudpos_auth
+      JWT_EXPIRY: "1h"
+
+  catalog:
+    name: catalog-service
+    image:
+      repository: cloudpos/catalog-service
+    replicaCount: 1
+    port: 3002
+    resources:
+      requests:
+        cpu: 100m
+        memory: 128Mi
+      limits:
+        cpu: 500m
+        memory: 256Mi
+    hpa:
+      enabled: false
+      minReplicas: 1
+      maxReplicas: 3
+      targetCPUUtilizationPercentage: 70
+    env:
+      PORT: "3002"
+      DB_NAME: cloudpos_catalog
+
+  inventory:
+    name: inventory-service
+    image:
+      repository: cloudpos/inventory-service
+    replicaCount: 1
+    port: 3003
+    resources:
+      requests:
+        cpu: 100m
+        memory: 128Mi
+      limits:
+        cpu: 500m
+        memory: 256Mi
+    hpa:
+      enabled: false
+      minReplicas: 1
+      maxReplicas: 3
+      targetCPUUtilizationPercentage: 70
+    env:
+      PORT: "3003"
+      DB_NAME: cloudpos_inventory
+
+  order:
+    name: order-service
+    image:
+      repository: cloudpos/order-service
+    replicaCount: 1
+    port: 3004
+    resources:
+      requests:
+        cpu: 100m
+        memory: 128Mi
+      limits:
+        cpu: 500m
+        memory: 256Mi
+    hpa:
+      enabled: false
+      minReplicas: 1
+      maxReplicas: 5
+      targetCPUUtilizationPercentage: 70
+    env:
+      PORT: "3004"
+      DB_NAME: cloudpos_orders
+
+  payment:
+    name: payment-mock-service
+    image:
+      repository: cloudpos/payment-mock-service
+    replicaCount: 1
+    port: 3005
+    resources:
+      requests:
+        cpu: 100m
+        memory: 128Mi
+      limits:
+        cpu: 500m
+        memory: 256Mi
+    hpa:
+      enabled: false
+      minReplicas: 1
+      maxReplicas: 3
+      targetCPUUtilizationPercentage: 70
+    env:
+      PORT: "3005"
+      DB_NAME: cloudpos_payments
+
+  reporting:
+    name: reporting-service
+    image:
+      repository: cloudpos/reporting-service
+    replicaCount: 1
+    port: 3006
+    resources:
+      requests:
+        cpu: 100m
+        memory: 128Mi
+      limits:
+        cpu: 500m
+        memory: 256Mi
+    hpa:
+      enabled: false
+      minReplicas: 1
+      maxReplicas: 3
+      targetCPUUtilizationPercentage: 70
+    env:
+      PORT: "3006"
+      DB_NAME: cloudpos_reporting
+
+# Kubernetes Secret values — override with --set or ExternalSecrets in production
+secrets:
+  jwtSecret: "dev-jwt-secret-change-in-production"
+  dbPassword: "cloudpos_dev_password"
+  redisPassword: "cloudpos_redis_password"
+  rabbitmqUser: "cloudpos"
+  rabbitmqPassword: "cloudpos_rabbit_password"
+
+ingress:
+  enabled: true
+  className: nginx
+  host: cloudpos.local
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: "10m"
+
+# Bitnami PostgreSQL subchart
+postgresql:
+  enabled: true
+  auth:
+    username: cloudpos
+    password: cloudpos_dev_password
+    database: cloudpos
+  primary:
+    initdb:
+      scripts:
+        01-create-databases.sql: |
+          SELECT 'CREATE DATABASE cloudpos_auth'
+            WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'cloudpos_auth')\gexec
+          SELECT 'CREATE DATABASE cloudpos_catalog'
+            WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'cloudpos_catalog')\gexec
+          SELECT 'CREATE DATABASE cloudpos_inventory'
+            WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'cloudpos_inventory')\gexec
+          SELECT 'CREATE DATABASE cloudpos_orders'
+            WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'cloudpos_orders')\gexec
+          SELECT 'CREATE DATABASE cloudpos_payments'
+            WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'cloudpos_payments')\gexec
+          SELECT 'CREATE DATABASE cloudpos_reporting'
+            WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'cloudpos_reporting')\gexec
+          GRANT ALL PRIVILEGES ON DATABASE cloudpos_auth TO cloudpos;
+          GRANT ALL PRIVILEGES ON DATABASE cloudpos_catalog TO cloudpos;
+          GRANT ALL PRIVILEGES ON DATABASE cloudpos_inventory TO cloudpos;
+          GRANT ALL PRIVILEGES ON DATABASE cloudpos_orders TO cloudpos;
+          GRANT ALL PRIVILEGES ON DATABASE cloudpos_payments TO cloudpos;
+          GRANT ALL PRIVILEGES ON DATABASE cloudpos_reporting TO cloudpos;
+    persistence:
+      enabled: true
+      size: 2Gi
+    resources:
+      requests:
+        cpu: 200m
+        memory: 256Mi
+      limits:
+        cpu: 1000m
+        memory: 512Mi
+
+# Bitnami Redis subchart
+redis:
+  enabled: true
+  auth:
+    enabled: true
+    password: cloudpos_redis_password
+  master:
+    persistence:
+      enabled: false
+    resources:
+      requests:
+        cpu: 100m
+        memory: 64Mi
+      limits:
+        cpu: 500m
+        memory: 128Mi
+  replica:
+    replicaCount: 0
+
+# Bitnami RabbitMQ subchart
+rabbitmq:
+  enabled: true
+  auth:
+    username: cloudpos
+    password: cloudpos_rabbit_password
+    vhost: cloudpos
+  persistence:
+    enabled: false
+  resources:
+    requests:
+      cpu: 200m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+  extraConfiguration: |
+    default_vhost = cloudpos

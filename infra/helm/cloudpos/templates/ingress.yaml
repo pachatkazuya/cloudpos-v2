@@ -1,0 +1,59 @@
+{{- if .Values.ingress.enabled }}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ include "cloudpos.fullname" . }}
+  namespace: {{ include "cloudpos.namespace" . }}
+  labels:
+    {{- include "cloudpos.labels" . | nindent 4 }}
+  annotations:
+    {{- toYaml .Values.ingress.annotations | nindent 4 }}
+spec:
+  ingressClassName: {{ .Values.ingress.className }}
+  rules:
+    - host: {{ .Values.ingress.host }}
+      http:
+        paths:
+          - path: /api/auth
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ include "cloudpos.fullname" . }}-auth
+                port:
+                  number: {{ .Values.services.auth.port }}
+          - path: /api/catalog
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ include "cloudpos.fullname" . }}-catalog
+                port:
+                  number: {{ .Values.services.catalog.port }}
+          - path: /api/inventory
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ include "cloudpos.fullname" . }}-inventory
+                port:
+                  number: {{ .Values.services.inventory.port }}
+          - path: /api/orders
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ include "cloudpos.fullname" . }}-order
+                port:
+                  number: {{ .Values.services.order.port }}
+          - path: /api/payments
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ include "cloudpos.fullname" . }}-payment
+                port:
+                  number: {{ .Values.services.payment.port }}
+          - path: /api/reports
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ include "cloudpos.fullname" . }}-reporting
+                port:
+                  number: {{ .Values.services.reporting.port }}
+{{- end }}

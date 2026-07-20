@@ -1,0 +1,18 @@
+# Kind/local-dev overrides — merged on top of values.yaml during deploy.sh
+image:
+  tag: "dev"
+  pullPolicy: Never  # Images pre-loaded via: kind load docker-image
+
+postgresql:
+  primary:
+    persistence:
+      enabled: false  # Ephemeral storage is fine for a local kind cluster
+
+redis:
+  master:
+    persistence:
+      enabled: false
+
+rabbitmq:
+  persistence:
+    enabled: false

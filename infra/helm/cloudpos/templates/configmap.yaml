@@ -1,0 +1,22 @@
+{{- range $key, $svc := .Values.services }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "cloudpos.fullname" $ }}-{{ $key }}-config
+  namespace: {{ include "cloudpos.namespace" $ }}
+  labels:
+    {{- include "cloudpos.labels" $ | nindent 4 }}
+    app.kubernetes.io/component: {{ $key }}
+data:
+  NODE_ENV: "production"
+  DB_HOST: {{ include "cloudpos.postgresHost" $ | quote }}
+  DB_PORT: "5432"
+  DB_USER: "cloudpos"
+  REDIS_HOST: {{ include "cloudpos.redisHost" $ | quote }}
+  REDIS_PORT: "6379"
+  RABBITMQ_HOST: {{ include "cloudpos.rabbitmqHost" $ | quote }}
+  {{- range $envKey, $envVal := $svc.env }}
+  {{ $envKey }}: {{ $envVal | quote }}
+  {{- end }}
+{{- end }}
