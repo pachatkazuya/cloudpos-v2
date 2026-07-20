@@ -42,7 +42,7 @@ jobs:
         run: pnpm --filter ${{ matrix.service }} run lint
 
       - name: Unit tests
-        run: pnpm --filter ${{ matrix.service }} run test -- --passWithNoTests --forceExit
+        run: pnpm --filter ${{ matrix.service }} exec jest --passWithNoTests --forceExit
 
   docker-build-check:
     name: Docker build check (${{ matrix.service }})
