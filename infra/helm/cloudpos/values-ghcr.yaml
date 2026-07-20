@@ -1,0 +1,26 @@
+# GHCR image overrides — applied on top of values-dev.yaml for CI/CD deployments.
+# Switches image repositories from local cloudpos-v2/ prefix to GHCR paths.
+# Usage: helm upgrade ... -f values-dev.yaml -f values-ghcr.yaml --set image.tag=sha-abc1234
+
+image:
+  pullPolicy: IfNotPresent
+
+services:
+  auth:
+    image:
+      repository: ghcr.io/pachatkazuya/cloudpos-v2/auth-service
+  catalog:
+    image:
+      repository: ghcr.io/pachatkazuya/cloudpos-v2/catalog-service
+  inventory:
+    image:
+      repository: ghcr.io/pachatkazuya/cloudpos-v2/inventory-service
+  order:
+    image:
+      repository: ghcr.io/pachatkazuya/cloudpos-v2/order-service
+  payment:
+    image:
+      repository: ghcr.io/pachatkazuya/cloudpos-v2/payment-mock-service
+  reporting:
+    image:
+      repository: ghcr.io/pachatkazuya/cloudpos-v2/reporting-service

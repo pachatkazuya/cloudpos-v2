@@ -1,0 +1,34 @@
+name: Deploy Dev
+
+on:
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: 'Image tag to deploy (e.g. dev, sha-abc1234)'
+        required: false
+        default: 'dev'
+
+jobs:
+  deploy:
+    name: Helm upgrade → cloudpos-v2 (kind)
+    runs-on: self-hosted
+    environment: development
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Helm upgrade
+        run: |
+          helm upgrade --install cloudpos-v2 infra/helm/cloudpos \
+            --namespace cloudpos-v2 \
+            --create-namespace \
+            -f infra/helm/cloudpos/values.yaml \
+            -f infra/helm/cloudpos/values-dev.yaml \
+            -f infra/helm/cloudpos/values-ghcr.yaml \
+            --set image.tag=${{ inputs.image_tag }} \
+            --wait \
+            --timeout 5m0s
+
+      - name: Verify rollout
+        run: |
+          kubectl rollout status deployment -n cloudpos-v2 --timeout=3m
+          kubectl get pods -n cloudpos-v2
