@@ -46,7 +46,7 @@ export class ReportsService {
       .where('s.saleDate >= :since', { since: since.toISOString().split('T')[0] })
       .groupBy('s.saleDate')
       .orderBy('s.saleDate', 'DESC')
-      .getRawMany();
+      .getRawMany<{ date: string; orders: string; revenue: string }>();
 
     return rows;
   }
@@ -57,12 +57,12 @@ export class ReportsService {
       .select('COUNT(s.id)', 'totalOrders')
       .addSelect('SUM(s.totalAmount)', 'totalRevenue')
       .addSelect('AVG(s.totalAmount)', 'avgOrderValue')
-      .getRawOne();
+      .getRawOne<{ totalOrders: string; totalRevenue: string; avgOrderValue: string }>();
 
     return {
-      totalOrders: parseInt(result.totalOrders ?? '0', 10),
-      totalRevenue: parseFloat(result.totalRevenue ?? '0').toFixed(2),
-      avgOrderValue: parseFloat(result.avgOrderValue ?? '0').toFixed(2),
+      totalOrders: parseInt(result?.totalOrders ?? '0', 10),
+      totalRevenue: parseFloat(result?.totalRevenue ?? '0').toFixed(2),
+      avgOrderValue: parseFloat(result?.avgOrderValue ?? '0').toFixed(2),
     };
   }
 

@@ -17,7 +17,8 @@ import { CatalogCacheService } from '../cache/catalog-cache.service';
       imports: [ConfigModule],
       useFactory: (config: ConfigService) => ({
         secret: config.getOrThrow<string>('JWT_SECRET'),
-        signOptions: { expiresIn: config.get<string>('JWT_EXPIRY', '1h') as string },
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+        signOptions: { expiresIn: config.get('JWT_EXPIRY', '1h') as any },
       }),
       inject: [ConfigService],
     }),
